@@ -5,6 +5,9 @@ const { sseEvents } = require('../sse')
 
 const router = express.Router()
 
+console.log('MIDTRANS_SERVER_KEY:', process.env.MIDTRANS_SERVER_KEY)
+console.log('MIDTRANS_CLIENT_KEY:', process.env.MIDTRANS_CLIENT_KEY)
+
 // POST /api/payments — customer bayar (no auth)
 router.post('/', async (req, res) => {
   try {

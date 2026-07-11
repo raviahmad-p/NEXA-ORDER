@@ -56,8 +56,8 @@ router.post('/', authMiddleware, adminOnly, async (req, res) => {
     
     // Siapkan data modifierGroups jika ada
     const modifierGroupsData = modifierGroups && modifierGroups.length > 0 ? {
-      create: modifierGroups.map(group => ({
-        name: group.groupName || group.name,
+    create: modifierGroups.map((group, index) => ({
+    name: group.groupName || group.name || `Pilihan ${index + 1}`,
         isRequired: group.isRequired || false,
         minSelections: group.minSelections || 0,
         maxSelections: group.maxSelections || 1,
@@ -109,8 +109,8 @@ router.put('/:id', authMiddleware, adminOnly, async (req, res) => {
     }
 
     const modifierGroupsData = modifierGroups && modifierGroups.length > 0 ? {
-      create: modifierGroups.map(group => ({
-        name: group.groupName || group.name,
+      create: modifierGroups.map((group, index) => ({
+        name: group.groupName || group.name || `Pilihan ${index + 1}`,
         isRequired: group.isRequired || false,
         minSelections: group.minSelections || 0,
         maxSelections: group.maxSelections || 1,

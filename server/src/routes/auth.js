@@ -8,37 +8,76 @@ const router = express.Router()
 
 // POST /api/auth/login — support email atau username
 router.post('/login', async (req, res) => {
-  try {
-    const { username, email, password } = req.body
-    const identifier = email || username
-    if (!identifier || !password) {
-      return res.status(400).json({ error: 'Username/email dan password wajib diisi' })
-    }
+try {
+const { username, email, password } = req.body
+const identifier = email || username
 
-    const user = await prisma.user.findFirst({
-      where: { OR: [{ username: identifier }, { email: identifier }] }
-    })
+if (!identifier || !password) {
+  return res.status(400).json({
+    error: 'Username/email dan password wajib diisi'
+  })
+}
 
-    if (!user) return res.status(401).json({ error: 'Username/email atau password salah' })
-    if (user.status === 'nonaktif') return res.status(403).json({ error: 'Akun nonaktif' })
-
-    const valid = await bcrypt.compare(password, user.password)
-    if (!valid) return res.status(401).json({ error: 'Username/email atau password salah' })
-
-    const token = jwt.sign(
-      { id: user.id, username: user.username, email: user.email, role: user.role, name: user.name },
-      process.env.JWT_SECRET,
-      { expiresIn: '24h' }
-    )
-
-    res.json({
-      token,
-      user: { id: user.id, username: user.username, email: user.email, name: user.name, role: user.role }
-    })
-  } catch (e) {
-    res.status(500).json({ error: e.message })
+const user = await prisma.user.findFirst({
+  where: {
+    OR: [
+      { username: identifier },
+      { email: identifier }
+    ]
   }
 })
+
+if (!user) {
+  return res.status(401).json({
+    error: 'Username/email atau password salah'
+  })
+}
+
+if (user.status === 'nonaktif') {
+  return res.status(403).json({
+    error: 'Akun nonaktif'
+  })
+}
+
+const valid = await bcrypt.compare(password, user.password)
+
+if (!valid) {
+  return res.status(401).json({
+    error: 'Username/email atau password salah'
+  })
+}
+
+const token = jwt.sign(
+  {
+    id: user.id,
+    username: user.username,
+    email: user.email,
+    role: user.role,
+    name: user.name
+  },
+  process.env.JWT_SECRET,
+  { expiresIn: '24h' }
+)
+
+res.json({
+  token,
+  user: {
+    id: user.id,
+    username: user.username,
+    email: user.email,
+    name: user.name,
+    role: user.role,
+    photo: user.photo
+  }
+})
+
+} catch (e) {
+res.status(500).json({
+error: e.message
+})
+}
+})
+
 
 // POST /api/auth/register — buat akun kasir (admin only)
 router.post('/register', authMiddleware, adminOnly, async (req, res) => {
