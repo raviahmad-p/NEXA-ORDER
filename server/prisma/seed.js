@@ -15,7 +15,7 @@ async function main() {
       username: 'superadmin',
       email: 'admin@nexaorder.com',
       password: hashedPassword,
-      name: 'Rio Superadmin',
+      name: 'Ravi Superadmin',
       role: 'SUPERADMIN',
       status: 'aktif'
     }
@@ -27,9 +27,9 @@ async function main() {
     update: { role: 'MERCHANT_ADMIN', email: 'arifin@bakso.com' },
     create: {
       username: 'admin',
-      email: 'arifin@bakso.com',
+      email: 'ravi@bakso.com',
       password: hashedPassword,
-      name: 'Arifin (Pemilik)',
+      name: 'Ravi (Pemilik)',
       role: 'MERCHANT_ADMIN',
       status: 'aktif'
     }
